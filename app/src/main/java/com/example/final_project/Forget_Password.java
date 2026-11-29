@@ -39,6 +39,8 @@ public class Forget_Password extends AppCompatActivity {
                     email.setError("Enter your Email");
                     return;
                 }
+                startActivity(intent);
+                finish();
                 firebaseAuth.sendPasswordResetEmail(Email).addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         Toast.makeText(Forget_Password.this, "Reset link sent to your email", Toast.LENGTH_SHORT).show();

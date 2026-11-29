@@ -52,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(MainActivity.this, Login.class));
-                Toast.makeText(MainActivity.this, "Signin clicked", Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, "Login clicked", Toast.LENGTH_SHORT).show();
             }
         });
 

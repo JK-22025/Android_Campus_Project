@@ -1,40 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <ImageButton
-        android:id="@+id/imgStationery"
+    <ImageView
+        android:id="@+id/iVStudy"
         android:layout_width="match_parent"
         android:layout_height="96dp"
         android:background="@drawable/bg_tile"
-        android:backgroundTint="#DFEFFC"
-        android:contentDescription="Stationery picture"
+        android:backgroundTint="#ECE6FA"
+        android:contentDescription="Study item picture"
         android:padding="26dp"
         android:scaleType="fitCenter"
-        android:src="@drawable/outline_ink_pen_24"
+        android:src="@drawable/outline_book_24"
         app:tint="#6B7080" />
 
     <TextView
-        android:id="@+id/tvStationeryName"
+        android:id="@+id/tvStudyName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:lines="2"
-        android:text="Bic Pen"
+        tools:text="Study Planner 2027"
         android:textColor="#1A1C29"
         android:textSize="14sp"
         android:textStyle="bold" />
 
     <TextView
-        android:id="@+id/tvStationeryPrice"
+        android:id="@+id/tvStudyPrice"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="$0.99"
+        tools:text="$12.00"
         android:textColor="#2F5BEA"
         android:textSize="16sp"
         android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvStudyQuantity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        tools:text="10 available"
+        android:textColor="#6B7080"
+        android:textSize="12sp" />
 </LinearLayout>

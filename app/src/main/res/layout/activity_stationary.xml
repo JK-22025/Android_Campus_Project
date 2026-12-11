@@ -6,8 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F6F7FB"
-    android:orientation="vertical"
-    tools:context=".Stationary_Activity">
+    android:orientation="vertical">
 
     <!-- Top bar: back arrow + page title -->
     <LinearLayout
@@ -64,6 +63,6 @@
         android:padding="8dp"
         tools:itemCount="6"
         tools:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-        tools:listitem="@layout/item_product"
+        tools:listitem="@layout/item_stationary"
         tools:spanCount="2" />
 </LinearLayout>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/iVDesk"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:background="@drawable/bg_tile"
+        android:backgroundTint="#E3F3E6"
+        android:contentDescription="Desk item picture"
+        android:padding="26dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_lightbulb"
+        app:tint="#6B7080" />
+
+    <TextView
+        android:id="@+id/tvDeskName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:lines="2"
+        tools:text="LED Desk Lamp"
+        android:textColor="#1A1C29"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvDeskPrice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        tools:text="$24.50"
+        android:textColor="#2F5BEA"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvDeskQuantity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        tools:text="8 available"
+        android:textColor="#6B7080"
+        android:textSize="12sp" />
+</LinearLayout>

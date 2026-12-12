@@ -98,8 +98,8 @@ public class Signup extends AppCompatActivity {
             return;
         }
 
-        if(password.length()<8){
-            passwordEditText.setError("Password needs to be at least 7 char");
+        if(password.length()<6){
+            passwordEditText.setError("Password needs to be at least 5 char");
             passwordEditText.requestFocus();
             return;
         }

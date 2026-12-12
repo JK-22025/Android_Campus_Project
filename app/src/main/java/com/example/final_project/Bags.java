@@ -6,7 +6,6 @@ import android.widget.BaseAdapter;
 import java.util.ArrayList;
 
 public class Bags {
-    private String id;
     private String name;
     private double price;
     private int quantity;
@@ -14,8 +13,7 @@ public class Bags {
     public Bags() {
     }
 
-    public Bags(String id, String name, double price, int quantity){
-        this.id = id;
+    public Bags(String name, double price, int quantity){
         this.name = name;
         this.price = price;
         this.quantity = quantity;
@@ -46,11 +44,4 @@ public class Bags {
         this.quantity = quantity;
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
 }

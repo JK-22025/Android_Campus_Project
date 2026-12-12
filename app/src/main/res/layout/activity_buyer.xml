@@ -43,6 +43,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/question"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
@@ -64,6 +65,7 @@
                 android:paddingEnd="16dp">
 
                 <ImageView
+                    android:id="@+id/searchCat"
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:contentDescription="@null"
@@ -87,7 +89,7 @@
                     android:textSize="14sp" />
 
                 <ImageView
-                    android:id="@+id/btnFilters"
+                    android:id="@+id/IvFilters"
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:contentDescription="Filters"
@@ -111,6 +113,7 @@
                     android:orientation="vertical">
 
                     <ImageButton
+                        android:id="@+id/IBStation"
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:contentDescription="@null"
@@ -133,7 +136,8 @@
                     android:gravity="center_horizontal"
                     android:orientation="vertical">
 
-                    <ImageView
+                    <ImageButton
+                        android:id="@+id/IBbags"
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:backgroundTint="#FCE7DC"
@@ -160,6 +164,7 @@
                     android:orientation="vertical">
 
                     <ImageButton
+                        android:id="@+id/IbDesk"
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_tile"
@@ -187,6 +192,7 @@
                     android:orientation="vertical">
 
                     <ImageButton
+                        android:id="@+id/IbStudy"
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_tile"

@@ -1,6 +1,8 @@
 package com.example.final_project;
 
 import android.content.Context;
+import android.text.Layout;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
@@ -36,6 +38,9 @@ public class DeskAdapter  extends BaseAdapter  {
 
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
+        if (convertView == null){
+            convertView = LayoutInflater.from(context).inflate(R.layout.item_desk, parent, false);
+        }
         Desk d = desksList.get(position);
         ImageView imageView = convertView.findViewById(R.id.iVDesk);
         TextView nameText = convertView.findViewById(R.id.tvDeskName);

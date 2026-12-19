@@ -21,6 +21,10 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 public class Login extends AppCompatActivity {
     EditText edEmail, edPassword;
@@ -56,6 +60,14 @@ public class Login extends AppCompatActivity {
             }
         });
 
+        btnforgetPassword.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(Login.this, Forget_Password.class));
+                Toast.makeText(Login.this, "Reset your password", Toast.LENGTH_SHORT).show();
+            }
+        });
+
     }
     private void Loginuser(){
         String email = edEmail.getText().toString().trim();
@@ -82,6 +94,7 @@ public class Login extends AppCompatActivity {
                     public void onComplete(@NonNull Task<AuthResult> task) {
                     if(task.isSuccessful()){
                         Toast.makeText(Login.this, "Login Successful", Toast.LENGTH_SHORT).show();
+                        openHome();
                         startActivity(new Intent(Login.this, Buyer.class));
                         finish();
                     }else{
@@ -90,6 +103,28 @@ public class Login extends AppCompatActivity {
                     }
                 }
         );
+    }
+
+    private void openHome(){
+        String uid = firebaseAuth.getCurrentUser().getUid();
+        FirebaseDatabase.getInstance().getReference("users").child(uid)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        User user = snapshot.getValue(User.class);
+                        if (user != null && "seller".equals(user.getRole())){
+                            startActivity(new Intent(Login.this, CRUDSeller.class));
+                        }else{
+                            startActivity(new Intent(Login.this, Buyer.class));
+                        }
+                        finish();
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Toast.makeText(Login.this, "Couldn't load your account", Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
 
     @Override

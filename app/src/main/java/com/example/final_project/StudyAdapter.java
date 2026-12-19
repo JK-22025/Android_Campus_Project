@@ -42,10 +42,10 @@ public class StudyAdapter extends BaseAdapter {
         Study s = studiesList.get(position);
         TextView nameText = convertView.findViewById(R.id.tvStudyName);
         TextView priceText = convertView.findViewById(R.id.tvStudyPrice);
-        TextView quantityText = convertView.findViewById(R.id.tvDeskQuantity);
+        TextView quantityText = convertView.findViewById(R.id.tvStudyQuantity);
         nameText.setText(s.getName());
         priceText.setText("$" + s.getPrice());
-        quantityText.setText("" + s.getPrice());
+        quantityText.setText( s.getQuantity() + "available");
         return convertView;
     }
 }

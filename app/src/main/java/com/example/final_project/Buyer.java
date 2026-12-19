@@ -58,7 +58,7 @@ public class Buyer extends AppCompatActivity {
         IbDesk.setOnClickListener(v ->
                 startActivity(new Intent(Buyer.this, ActivityDesk.class)));
         IbStudy.setOnClickListener(v ->
-                startActivity(new Intent(Buyer.this, ActivityDesk.class)));
+                startActivity(new Intent(Buyer.this, ActivityStudy.class)));
 
         btnBook.setOnClickListener(new View.OnClickListener() {
             @Override

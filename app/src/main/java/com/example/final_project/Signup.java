@@ -23,6 +23,7 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.FirebaseDatabase;
 
 public class Signup extends AppCompatActivity {
     EditText emailEditText, passwordEditText, confirmPassEditText, FullnameEditText;
@@ -30,6 +31,7 @@ public class Signup extends AppCompatActivity {
     Button BtnSignup, BtnLogin;
 
     FirebaseAuth firebaseAuth;
+    String role = "buyer";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -48,7 +50,7 @@ public class Signup extends AppCompatActivity {
         BtnLogin = findViewById(R.id.btnLogin);
 
         firebaseAuth = FirebaseAuth.getInstance();
-        BtnSignup.setOnClickListener(new View.OnClickListener() {
+        BtnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(Signup.this, Login.class);
@@ -57,20 +59,22 @@ public class Signup extends AppCompatActivity {
             }
         });
 
-//        Sellbtn.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                Intent intent = new Intent()
-//            }
-//        });
+        Sellbtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                 role = "seller";
+            }
+        });
 
 
-//        Buybtn.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//
-//            }
-//        });
+        Buybtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                role = "buyer";
+
+            }
+        });
 
         BtnSignup.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -84,6 +88,7 @@ public class Signup extends AppCompatActivity {
     }
 
     private void signupUser(){
+        String name = FullnameEditText.getText().toString().trim();
         String email = emailEditText.getText().toString().trim();
         String password = passwordEditText.getText().toString().trim();
         String confirmPassword = confirmPassEditText.getText().toString().trim();
@@ -113,7 +118,11 @@ public class Signup extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
                 if(task.isSuccessful()){
+                    String uid = firebaseAuth.getCurrentUser().getUid();
+                    User user = new User(uid, name, email, role);
+                    FirebaseDatabase.getInstance().getReference("users").child(uid).setValue(user);
                     Toast.makeText(Signup.this, "Sucess", Toast.LENGTH_SHORT).show();
+                    firebaseAuth.signOut();
                     startActivity(new Intent(Signup.this, MainActivity.class));
                     finish();
                 }else{

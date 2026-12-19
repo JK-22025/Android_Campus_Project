@@ -9,6 +9,7 @@ public class Product {
     private String description;
     private int image;
     private String color;
+    private String sellerId;
 
     public Product(){
 
@@ -22,6 +23,7 @@ public class Product {
         this.description = description;
         this.image = image;
         this.color = color;
+
     }
 
     public String getId() {
@@ -86,6 +88,14 @@ public class Product {
 
     public void setColor(String color) {
         this.color = color;
+    }
+
+    public String getSellerId() {
+        return sellerId;
+    }
+
+    public void setSellerId(String sellerId) {
+        this.sellerId = sellerId;
     }
 }
 

@@ -96,13 +96,19 @@ public class ActivityProductDetails extends AppCompatActivity {
             }
         });
         btnPlus.setOnClickListener(v -> {
-            if (amount < 1){
+            if (amount < quantity){
                 amount++;
                 tvAmount.setText(String.valueOf(amount));
             }else{
                 Toast.makeText(this, "Only" + quantity + "available", Toast.LENGTH_SHORT).show();
             }
         });
+        btnAddToCart.setOnClickListener(v -> {
+            CartManagment.addItem(new CartItem(name, price, amount, quantity, category));
+            Toast.makeText(this, "Added " + amount + " × " + name + " to cart", Toast.LENGTH_SHORT).show();
+        });
+
+        btnBack.setOnClickListener(v -> finish());
 
 
 

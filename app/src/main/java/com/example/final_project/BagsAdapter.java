@@ -38,6 +38,8 @@ public class BagsAdapter extends BaseAdapter {
     public View getView(int position, View convertView, ViewGroup parent) {
         if (convertView == null){
             convertView = LayoutInflater.from(context).inflate(R.layout.item_bags, parent, false);
+        }
+
             Bags b = bagsList.get(position);
             TextView textName = convertView.findViewById(R.id.tvBagName);
             TextView textPrice = convertView.findViewById(R.id.tvBagPrice);
@@ -45,7 +47,7 @@ public class BagsAdapter extends BaseAdapter {
             textName.setText(b.getName());
             textPrice.setText("$" + b.getPrice());
             textQuantity.setText("" + b.getQuantity());
-        }
+
         return convertView;
     }
 }

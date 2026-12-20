@@ -40,7 +40,7 @@ public class Update_Product_Adapter extends ArrayAdapter<Product> {
         button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(context, Edit_Product.class);
+                Intent intent = new Intent(context, Activity_edit_product.class);
                 intent.putExtra("id", product.getId());
                 intent.putExtra("name", product.getName());
                 intent.putExtra("price", product.getPrice());

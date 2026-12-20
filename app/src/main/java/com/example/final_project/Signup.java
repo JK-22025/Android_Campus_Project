@@ -63,7 +63,9 @@ public class Signup extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                  role = "seller";
+                Toast.makeText(Signup.this, "Seller account", Toast.LENGTH_SHORT).show();
             }
+
         });
 
 
@@ -72,6 +74,7 @@ public class Signup extends AppCompatActivity {
             public void onClick(View v) {
 
                 role = "buyer";
+                Toast.makeText(Signup.this, "Buyer account", Toast.LENGTH_SHORT).show();
 
             }
         });
@@ -123,7 +126,7 @@ public class Signup extends AppCompatActivity {
                     FirebaseDatabase.getInstance().getReference("users").child(uid).setValue(user);
                     Toast.makeText(Signup.this, "Sucess", Toast.LENGTH_SHORT).show();
                     firebaseAuth.signOut();
-                    startActivity(new Intent(Signup.this, MainActivity.class));
+                    startActivity(new Intent(Signup.this, Login.class));
                     finish();
                 }else{
                     Toast.makeText(Signup.this, "Signup Failed", Toast.LENGTH_SHORT).show();
@@ -131,17 +134,7 @@ public class Signup extends AppCompatActivity {
             }
         });
     }
-    @Override
-    protected void onStart() {
-        super.onStart();
 
-        FirebaseUser currentUser = firebaseAuth.getCurrentUser();
-        if(currentUser != null){
-            Intent intent = new Intent(Signup.this, MainActivity.class);
-            startActivity(intent);
-            finish();
-        }
-    }
 
 
 

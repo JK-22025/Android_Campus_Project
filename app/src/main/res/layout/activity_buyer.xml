@@ -37,7 +37,8 @@
                         android:id="@+id/tvGreeting"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Hi, Jawad"
+                        android:text="Hi"
+                        tools:text="Hi, Jawad"
                         android:textColor="#1A1C29"
                         android:textSize="24sp"
                         android:textStyle="bold" />

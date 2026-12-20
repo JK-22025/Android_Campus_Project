@@ -11,12 +11,15 @@ import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
+import com.google.firebase.Firebase;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 public class Buyer extends AppCompatActivity {
 
@@ -26,6 +29,8 @@ public class Buyer extends AppCompatActivity {
 
     // Featured products
     ImageButton btnBook, btnLamp, btnLaptop, btnProduct4;
+    FirebaseAuth firebaseAuth;
+    FirebaseDatabase firebaseDatabase;
 
     // Bottom menu
     BottomNavigationView bottomNav;
@@ -48,9 +53,12 @@ public class Buyer extends AppCompatActivity {
         btnLamp = findViewById(R.id.btnLamp);
         btnLaptop = findViewById(R.id.btnLaptop);
         btnProduct4 = findViewById(R.id.btnProduct4);
+        firebaseAuth = FirebaseAuth.getInstance();
+        firebaseDatabase = FirebaseDatabase.getInstance();
 
         bottomNav = findViewById(R.id.bottomNav);
 
+        // Category tiles
         IBStation.setOnClickListener(v ->
                 startActivity(new Intent(Buyer.this, StationaryActivity.class)));
         IBbags.setOnClickListener(v ->
@@ -60,11 +68,13 @@ public class Buyer extends AppCompatActivity {
         IbStudy.setOnClickListener(v ->
                 startActivity(new Intent(Buyer.this, ActivityStudy.class)));
 
+        // Featured products
         btnBook.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                openDetails("Sprial Notyebook 3-pack", 8.99, 12, "Sationery", "Three 100-page ruled notebooks with sturdy covers. Great for keeping each class separate.", R.drawable.outline_book_24, "#DFEFFC");
-
+                openDetails("Spiral Notebook 3-Pack", 8.99, 12, "Stationery",
+                        "Three 100-page ruled notebooks with sturdy covers. Great for keeping each class separate.",
+                        R.drawable.outline_book_24, "#DFEFFC");
             }
         });
         btnLamp.setOnClickListener(new View.OnClickListener() {
@@ -74,7 +84,6 @@ public class Buyer extends AppCompatActivity {
                         "Adjustable LED lamp with 3 brightness levels and a USB charging port. Barely used, perfect for late-night study sessions.",
                         R.drawable.ic_lightbulb, "#DFF3EC");
             }
-
         });
         btnLaptop.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -84,7 +93,6 @@ public class Buyer extends AppCompatActivity {
                         R.drawable.outline_checked_bag_24, "#FCE7DC");
             }
         });
-
         btnProduct4.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -94,6 +102,7 @@ public class Buyer extends AppCompatActivity {
             }
         });
 
+        // Bottom menu
         bottomNav.setOnItemSelectedListener(new NavigationBarView.OnItemSelectedListener() {
             @Override
             public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
@@ -111,13 +120,23 @@ public class Buyer extends AppCompatActivity {
             }
         });
 
+        // Show the logged-in user's first name
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        FirebaseDatabase.getInstance().getReference("users").child(uid)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        User user = snapshot.getValue(User.class);
+                        if (user != null && user.getName() != null && !user.getName().isEmpty()) {
+                            String firstName = user.getName().split(" ")[0];
+                            tvGreeting.setText("Hi, " + firstName);
+                        }
+                    }
 
-
-
-
-
-
-
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                    }
+                });
 
     }
 

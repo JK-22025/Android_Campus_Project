@@ -133,9 +133,7 @@ public class Login extends AppCompatActivity {
 
         FirebaseUser currentUser = firebaseAuth.getCurrentUser();
         if(currentUser != null){
-            Intent intent = new Intent(Login.this, Buyer.class);
-            startActivity(intent);
-            finish();
+            openHome();
         }
     }
 }

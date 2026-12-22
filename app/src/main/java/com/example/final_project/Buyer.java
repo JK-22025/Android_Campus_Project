@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
@@ -57,6 +58,14 @@ public class Buyer extends AppCompatActivity {
         firebaseDatabase = FirebaseDatabase.getInstance();
 
         bottomNav = findViewById(R.id.bottomNav);
+
+        etSearch.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                doSearch();
+                return true;
+            }
+            return false;
+        });
 
         // Category tiles
         IBStation.setOnClickListener(v ->
@@ -138,6 +147,15 @@ public class Buyer extends AppCompatActivity {
                     }
                 });
 
+
+
+    }
+
+    private void doSearch(){
+        String search = etSearch.getText().toString().trim();
+        Intent intent = new Intent(Buyer.this, BrowseActivity.class);
+        intent.putExtra("search", search);
+        startActivity(intent);
     }
 
     private void openDetails(String name, double price, int quantity, String category,

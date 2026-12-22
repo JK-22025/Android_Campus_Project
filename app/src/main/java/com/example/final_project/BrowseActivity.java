@@ -26,6 +26,8 @@ public class BrowseActivity extends AppCompatActivity {
     ArrayList<Product> productList = new ArrayList<>();
     ProductAdapter adapter;
     DatabaseReference databaseProduct;
+    String search;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,6 +36,7 @@ public class BrowseActivity extends AppCompatActivity {
         tvPC = findViewById(R.id.tvProductCount);
         gvProducts = findViewById(R.id.gvProducts);
         databaseProduct = FirebaseDatabase.getInstance().getReference("products");
+        search = getIntent().getStringExtra("search");
 
         adapter = new ProductAdapter(this, productList);
         gvProducts.setAdapter(adapter);
@@ -43,13 +46,23 @@ public class BrowseActivity extends AppCompatActivity {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 productList.clear();
-                for (DataSnapshot postSnapShot : snapshot.getChildren()){
+                for (DataSnapshot postSnapShot : snapshot.getChildren()) {
                     Product product = postSnapShot.getValue(Product.class);
-                    if (product != null){
-                        productList.add(product);
+                    if (product == null) continue;
+
+                    // If something was searched, skip products whose name doesn't contain it
+                    if (search != null && !search.isEmpty()
+                            && !product.getName().toLowerCase().contains(search.toLowerCase())) {
+                        continue;
                     }
+                    productList.add(product);
                 }
-                tvPC.setText(productList.size() + " products");
+
+                if (search != null && !search.isEmpty()) {
+                    tvPC.setText(productList.size() + " results for \"" + search + "\"");
+                } else {
+                    tvPC.setText(productList.size() + " products");
+                }
                 adapter.notifyDataSetChanged();
             }
 

@@ -88,6 +88,7 @@ public class Login extends AppCompatActivity {
             return;
         }
 
+
         firebaseAuth.signInWithEmailAndPassword(email, password).addOnCompleteListener(
                 this, new OnCompleteListener<AuthResult>() {
                     @Override
@@ -95,8 +96,8 @@ public class Login extends AppCompatActivity {
                     if(task.isSuccessful()){
                         Toast.makeText(Login.this, "Login Successful", Toast.LENGTH_SHORT).show();
                         openHome();
-                        startActivity(new Intent(Login.this, Buyer.class));
-                        finish();
+//                        startActivity(new Intent(Login.this, Buyer.class));
+                        // finish();
                     }else{
                         Toast.makeText(Login.this, "Login failed", Toast.LENGTH_SHORT ).show();
                     }
@@ -133,7 +134,7 @@ public class Login extends AppCompatActivity {
 
         FirebaseUser currentUser = firebaseAuth.getCurrentUser();
         if(currentUser != null){
-            openHome();
+
         }
     }
 }

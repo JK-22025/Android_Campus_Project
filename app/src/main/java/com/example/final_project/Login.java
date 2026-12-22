@@ -134,6 +134,7 @@ public class Login extends AppCompatActivity {
 
         FirebaseUser currentUser = firebaseAuth.getCurrentUser();
         if(currentUser != null){
+            openHome();
 
         }
     }
